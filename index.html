@@ -38,7 +38,7 @@
 
 
 <script>
-    var token = "f2c3e0eaafbd4fe896dfb03f763204d7";
+    var token = "82776240b6714344b0484b6b64a81ac9";
          // Exemplo de requisição GET para listar pessoas
         fetch("https://crudcrud.com/api/"+token+"/pessoas")
         .then(response => response.json())
@@ -69,17 +69,26 @@
     //colocando os valores nas células criadas
     celulaNome.innerHTML  = elemento.nome;
     celulaNascimento.innerHTML  = elemento.nascimento;
-    celulaTelefone.innerHTML  = elementotelefone;
-    celulaEndereco.innerHtml  = elemento.endereco;
+    celulaTelefone.innerHTML  = elemento.telefone;
+    celulaEndereco.innerHTML  = elemento.endereco;
     celulaExcluir.innerHTML = '<button onclick="excluir(\'' + elemento._id + '\')">Excluir</button>';
 }) 
        }
        function excluir(id){
-        
+        fetch("https://crudcrud.com/api/"+token+"/pessoas/"+id, {
+            method: "DELETE"
+            })
+            .then(() => console.log("Pessoa deletado com sucesso"))
+            .catch(error => console.error("Erro no DELETE:", error))
+            .finally(() => {
+            // redirecionar para a pagina inicial
+            setTimeout(window.location.href = "index.html", 2000);
+            
+        });
        }
 
     function cadastrar() {
-        var token = "f2c3e0eaafbd4fe896dfb03f763204d7";
+        var token = "82776240b6714344b0484b6b64a81ac9";
           // Exemplo de requisição POST para adicionar uma nova pessoa
         fetch("https://crudcrud.com/api/"+token+"/pessoas", {
         // metodo de requisição (get, post, put, delete)
