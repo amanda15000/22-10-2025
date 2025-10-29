@@ -1,4 +1,13 @@
-<h3>Lista de Alunos</h3>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar novo Aluno</title>
+    <link rel="stylesheet" type="text/css" href="styles/styles.css">
+</head>
+<body>
+</html><h3>Lista de Alunos</h3>
 <!--cria uma tabela-->
 <table id="tabelaAlunos" border="1">
     <!--cabeçalho da tabela-->
@@ -11,6 +20,7 @@
             <th>Telefone</th>
             <th>Endereço</th>
             <th>Excluir</th>
+            <th>Atualizar</th>
         </tr>
     </thead>
     <!--corpo da tabela-->
@@ -19,26 +29,10 @@
     </tbody>
 </table>
 <hr>
-<h3>Adicionar Novo Aluno</h3>
-                    Nome: 
-                    <input type="text" id="nome" name="nome" value="">
-                    <br>
-                    Nascimento: 
-                    <input type="date" id="nascimento" name="nascimento" value="">
-                    <br>
-                    Telefone: 
-                    <input type="text" id="telefone" name="telefone" value="">
-                    <br>
-                    Endereço: 
-                    <input type="text" id="endereco" name="endereco" value="">
-                    <br>
-                    <input type="hidden" name="acao" value="inserir">
-                    <button onclick="cadastrar()">cadastrar</button>
-               
-
-
+<button><a href="index2.html">Voltar para a página inicial</a></button>
+</body>
 <script>
-    var token = "82776240b6714344b0484b6b64a81ac9";
+    var token = "22994f2ad8794f36af518a46e31656e1";
          // Exemplo de requisição GET para listar pessoas
         fetch("https://crudcrud.com/api/"+token+"/pessoas")
         .then(response => response.json())
@@ -65,6 +59,7 @@
     var celulaTelefone = linha.insertCell(2);
     var celulaEndereco = linha.insertCell(3);
     var celulaExcluir = linha.insertCell(4);
+    var celulaAtualizar = linha.insertCell(5);
     
     //colocando os valores nas células criadas
     celulaNome.innerHTML  = elemento.nome;
@@ -72,9 +67,11 @@
     celulaTelefone.innerHTML  = elemento.telefone;
     celulaEndereco.innerHTML  = elemento.endereco;
     celulaExcluir.innerHTML = '<button onclick="excluir(\'' + elemento._id + '\')">Excluir</button>';
+    celulaAtualizar.innerHTML =   '<button onclick="atualizar(\'' + elemento._id + '\',\''+elemento.nome+'\',\''+elemento.telefone+'\',\''+elemento.endereco+'\',\''+elemento.nascimento+'\')">Atualizar</button>';
 }) 
        }
        function excluir(id){
+        var token = "22994f2ad8794f36af518a46e31656e1"
         fetch("https://crudcrud.com/api/"+token+"/pessoas/"+id, {
             method: "DELETE"
             })
@@ -88,7 +85,7 @@
        }
 
     function cadastrar() {
-        var token = "82776240b6714344b0484b6b64a81ac9";
+        var token = "22994f2ad8794f36af518a46e31656e1";
           // Exemplo de requisição POST para adicionar uma nova pessoa
         fetch("https://crudcrud.com/api/"+token+"/pessoas", {
         // metodo de requisição (get, post, put, delete)
@@ -113,8 +110,13 @@
             // redirecionar para a pagina inicial
             setTimeout(window.location.href = "index.html", 2000);
             
+            
         });
+        
     }
 
+    function atualizar(id,nome,tel,end,data){
+            window.location.href = "atualizarPessoa.html?id="+id+"&nome="+nome+"&tel="+tel+"&end="+end+"&data="+data
+        }
 
 </script>

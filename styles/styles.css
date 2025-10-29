@@ -1,0 +1,120 @@
+/* Configurações Globais e Tipografia */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7f6; /* Fundo suave, quase branco */
+    color: #333; /* Cor do texto principal */
+    margin: 20px;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h3 {
+    color: #007bff; /* Azul primário para títulos */
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+/* --- Estilo da Tabela (Página de Lista de Alunos) --- */
+
+#tabelaAlunos {
+    width: 100%;
+    border-collapse: collapse; /* Remove o espaço duplo entre as bordas */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    background-color: #fff;
+    border-radius: 8px; /* Cantos arredondados */
+    overflow: hidden; /* Garante que os cantos arredondados funcionem */
+}
+
+#tabelaAlunos thead {
+    background-color: #007bff; /* Fundo azul para o cabeçalho */
+    color: white;
+}
+
+#tabelaAlunos th, 
+#tabelaAlunos td {
+    padding: 12px 15px;
+    text-align: left;
+    border: none; /* Remove a borda padrão do HTML */
+}
+
+/* Linhas zebradas para melhor leitura */
+#tabelaAlunos tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#tabelaAlunos tbody tr:hover {
+    background-color: #d1e7ff; /* Destaque ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Estilo do botão de excluir na tabela */
+#tabelaAlunos td button {
+    background-color: #dc3545; /* Vermelho para ação de exclusão */
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 0.9em;
+}
+
+#tabelaAlunos td button:hover {
+    background-color: #c82333;
+}
+
+/* --- Estilo do Formulário (Página de Cadastro) --- */
+
+/* Estilo dos campos de entrada */
+input[type="text"], 
+input[type="date"] {
+    width: 300px;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Garante que padding e borda não aumentem a largura */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus, 
+input[type="date"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* Estilo do botão de Cadastrar */
+button, input[type="submit"] {
+    background-color: #28a745; /* Verde para ação principal (cadastrar) */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    text-decoration: none; /* Garante que o link dentro do botão fique com estilo de botão */
+    display: inline-block;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #1e7e34;
+}
+
+/* Estilo do botão "Voltar para a página inicial" */
+button a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Estilo da linha separadora */
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #ccc;
+    margin: 30px 0;
+}
